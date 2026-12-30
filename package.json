@@ -1,0 +1,84 @@
+{
+  "name": "kine",
+  "version": "0.1.0",
+  "description": "A lightweight, physics-driven web animation framework and SPA component library.",
+  "keywords": [
+    "animation",
+    "web-animations",
+    "spring-physics",
+    "timeline",
+    "flip",
+    "spa",
+    "web-components",
+    "motion",
+    "ui-components",
+    "react"
+  ],
+  "license": "MIT",
+  "author": "yeshsurya",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yeshsurya/Kine.git"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/components.*"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./spa": {
+      "types": "./dist/spa/index.d.ts",
+      "import": "./dist/spa/index.js",
+      "require": "./dist/spa/index.cjs"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js",
+      "require": "./dist/components/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "require": "./dist/react/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "vite",
+    "dev:lib": "tsup --watch",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

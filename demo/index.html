@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kine — Physics-Driven Web Animation Framework & SPA Components</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="scroll-bar" aria-hidden="true"></div>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <strong>Kine</strong>
+          <span class="badge">v0.1</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#physics">Physics</a>
+          <a href="#flip">FLIP & Lists</a>
+          <a href="#spa">SPA Suite</a>
+          <a href="#gestures">Gestures</a>
+          <button id="open-cmd-btn" class="btn btn-ghost btn-sm" type="button">
+            Command <kbd>Ctrl+K</kbd>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-pill">Zero-dependency &middot; TypeScript &middot; Spring Physics &middot; SPA Ready</div>
+        <h1 class="hero-title">Kinetic motion for<br /><span>modern web apps.</span></h1>
+        <p class="hero-sub">
+          A lightweight web animation engine with analytical spring physics, choreographed timelines,
+          FLIP layout transitions, and drop-in Web Components &amp; React hooks built for full-stack SPAs.
+        </p>
+        <div class="hero-actions">
+          <button id="hero-cta" class="btn btn-primary magnetic-target" type="button">
+            Trigger Route Loader
+          </button>
+          <button id="hero-toast" class="btn btn-secondary magnetic-target" type="button">
+            Simulate API Mutation
+          </button>
+          <button id="hero-modal" class="btn btn-ghost" type="button">
+            Open Spring Modal
+          </button>
+        </div>
+
+        <kine-stagger class="kpi-grid" step="80">
+          <div class="kpi-card">
+            <span class="kpi-label">Active Sessions</span>
+            <strong class="kpi-value"><kine-counter to="48920" duration="1200"></kine-counter></strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Monthly Revenue</span>
+            <strong class="kpi-value"><kine-counter to="128450" prefix="$" duration="1300"></kine-counter></strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">P95 Latency</span>
+            <strong class="kpi-value"><kine-counter to="14.2" suffix="ms" decimals="1" duration="1100"></kine-counter></strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Uptime SLA</span>
+            <strong class="kpi-value"><kine-counter to="99.98" suffix="%" decimals="2" duration="1400"></kine-counter></strong>
+          </div>
+        </kine-stagger>
+      </section>
+
+      <!-- Physics & Timeline -->
+      <section id="physics" class="section">
+        <kine-reveal preset="fade-up">
+          <div class="section-head">
+            <h2>Spring Physics &amp; Timeline Choreography</h2>
+            <p>Analytical damped harmonic oscillators with velocity-preserving interruption and scrubbable timelines.</p>
+          </div>
+        </kine-reveal>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Spring Presets &amp; Draggable Puck</h3>
+            <p class="muted">Pick a preset to launch the puck, or drag &amp; release it anywhere.</p>
+            <div class="stage" id="spring-stage">
+              <div id="spring-puck" class="puck">Drag me</div>
+            </div>
+            <div class="btn-row" id="spring-presets">
+              <button class="btn btn-sm btn-ghost" data-preset="snappy">snappy</button>
+              <button class="btn btn-sm btn-ghost" data-preset="bouncy">bouncy</button>
+              <button class="btn btn-sm btn-ghost" data-preset="wobbly">wobbly</button>
+              <button class="btn btn-sm btn-ghost" data-preset="gentle">gentle</button>
+              <button class="btn btn-sm btn-ghost" data-preset="molasses">molasses</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Scrubbable Staggered Timeline</h3>
+            <p class="muted">Control multi-track sequences with play, reverse, or direct progress scrubbing.</p>
+            <div class="tl-stage">
+              <div class="tl-bar"></div>
+              <div class="tl-bar"></div>
+              <div class="tl-bar"></div>
+              <div class="tl-bar"></div>
+              <div class="tl-bar"></div>
+            </div>
+            <div class="tl-controls">
+              <button id="tl-play" class="btn btn-sm btn-primary" type="button">Play</button>
+              <button id="tl-reverse" class="btn btn-sm btn-ghost" type="button">Reverse</button>
+              <input id="tl-scrubber" type="range" min="0" max="100" value="0" aria-label="Timeline progress" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLIP Layout & Presence -->
+      <section id="flip" class="section">
+        <kine-reveal preset="fade-up">
+          <div class="section-head">
+            <h2>FLIP Layout &amp; Optimistic SPA Lists</h2>
+            <p>Smooth spring reflow when items reorder, insert, or unmount from the DOM.</p>
+          </div>
+        </kine-reveal>
+
+        <div class="card">
+          <div class="toolbar">
+            <button id="flip-shuffle" class="btn btn-sm btn-primary" type="button">Shuffle Grid</button>
+            <button id="flip-add" class="btn btn-sm btn-secondary" type="button">+ Add Task</button>
+            <button id="flip-remove" class="btn btn-sm btn-ghost" type="button">Remove First</button>
+          </div>
+          <div id="flip-grid" class="flip-grid"></div>
+        </div>
+      </section>
+
+      <!-- SPA Components Suite -->
+      <section id="spa" class="section">
+        <kine-reveal preset="fade-up">
+          <div class="section-head">
+            <h2>Drop-in Full-Stack SPA Components</h2>
+            <p>Framework-agnostic Web Components (Shadow DOM + CSS variables) ready for React, Vue, HTMX, or Vanilla JS.</p>
+          </div>
+        </kine-reveal>
+
+        <div class="two-col">
+          <!-- Tabs + Route Transition -->
+          <div class="card">
+            <h3>Spring Tabs &amp; Route View Transitions</h3>
+            <kine-tabs id="demo-tabs">
+              <button slot="tab" class="tab-btn">Overview</button>
+              <button slot="tab" class="tab-btn">Deployments</button>
+              <button slot="tab" class="tab-btn">API Keys</button>
+
+              <div slot="panel" class="tab-panel">
+                <strong>Zero-config spring pill indicator.</strong>
+                <p class="muted">Supports keyboard ArrowLeft / ArrowRight navigation and animated panel transitions.</p>
+              </div>
+              <div slot="panel" class="tab-panel">
+                <strong>3 active production builds.</strong>
+                <p class="muted">Last deploy succeeded in 18s across 12 edge regions with 0 errors.</p>
+              </div>
+              <div slot="panel" class="tab-panel">
+                <strong>Scoped tokens ready.</strong>
+                <p class="muted">Rotate credentials safely with instant optimistic UI updates.</p>
+              </div>
+            </kine-tabs>
+
+            <hr class="divider" />
+
+            <div class="toolbar">
+              <span class="muted" style="font-size:13px">SPA Route Outlet:</span>
+              <button class="btn btn-sm btn-ghost route-btn" data-route="dashboard">Dashboard</button>
+              <button class="btn btn-sm btn-ghost route-btn" data-route="analytics">Analytics</button>
+              <button class="btn btn-sm btn-ghost route-btn" data-route="settings">Settings</button>
+            </div>
+            <div id="route-outlet" class="route-outlet"></div>
+          </div>
+
+          <!-- Overlays, Toasts, Dropdown, Skeleton -->
+          <div class="card">
+            <h3>Overlays, Toasts, Dropdown &amp; Skeletons</h3>
+            <div class="btn-row" style="margin-bottom: 14px">
+              <button id="open-drawer-right" class="btn btn-sm btn-secondary" type="button">Right Drawer</button>
+              <button id="open-drawer-bottom" class="btn btn-sm btn-ghost" type="button">Bottom Sheet</button>
+              <kine-dropdown>
+                <button slot="trigger" class="btn btn-sm btn-ghost" type="button">Dropdown &#9662;</button>
+                <button class="menu-item" role="menuitem" data-action="deploy">Trigger Deploy</button>
+                <button class="menu-item" role="menuitem" data-action="logs">Stream Logs</button>
+                <button class="menu-item" role="menuitem" data-action="rollback">Rollback Release</button>
+              </kine-dropdown>
+            </div>
+
+            <div class="btn-row" style="margin-bottom: 18px">
+              <button id="toast-success" class="btn btn-sm btn-ghost" type="button">Success Toast</button>
+              <button id="toast-error" class="btn btn-sm btn-ghost" type="button">Error Toast</button>
+              <button id="toast-promise" class="btn btn-sm btn-primary" type="button">Promise Toast</button>
+            </div>
+
+            <div class="skeleton-demo">
+              <div class="toolbar" style="justify-content: space-between; margin-bottom: 10px">
+                <span class="muted" style="font-size:13px">Async Loading State</span>
+                <button id="toggle-skeleton" class="btn btn-sm btn-ghost" type="button">Toggle Hydrated</button>
+              </div>
+              <div id="skeleton-box">
+                <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
+                  <kine-skeleton variant="circle" width="42px"></kine-skeleton>
+                  <div style="flex:1">
+                    <kine-skeleton variant="text" lines="2" height="12px"></kine-skeleton>
+                  </div>
+                </div>
+                <kine-skeleton variant="rect" height="56px"></kine-skeleton>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="card" style="margin-top: 20px">
+          <h3>Smooth Height-Auto Accordion</h3>
+          <kine-accordion mode="single">
+            <kine-accordion-item open>
+              <span slot="title">How does Kine handle prefers-reduced-motion?</span>
+              Kine automatically detects <code>prefers-reduced-motion: reduce</code> and resolves transitions cleanly to their final state, with optional per-animation or global overrides via <code>configure()</code>.
+            </kine-accordion-item>
+            <kine-accordion-item>
+              <span slot="title">Can I use Kine with React, Vue, Svelte, or HTMX?</span>
+              Yes! The core engine and Web Components have zero runtime dependencies and work everywhere. Dedicated React hooks (<code>useAnimate</code>, <code>useSpring</code>, <code>useFlip</code>, <code>&lt;KinePresence&gt;</code>) are included under <code>kine/react</code>.
+            </kine-accordion-item>
+            <kine-accordion-item>
+              <span slot="title">What happens when a spring animation is interrupted mid-flight?</span>
+              Kine tracks per-property velocities in a WeakMap and feeds the current position and momentum straight into the new analytical spring solver for seamless, jitter-free retargeting.
+            </kine-accordion-item>
+          </kine-accordion>
+        </div>
+      </section>
+
+      <!-- Gestures -->
+      <section id="gestures" class="section">
+        <kine-reveal preset="fade-up">
+          <div class="section-head">
+            <h2>Tactile Micro-Interactions</h2>
+            <p>Hover the 3D perspective tilt cards or click for ink ripples.</p>
+          </div>
+        </kine-reveal>
+
+        <div class="three-col">
+          <div class="tilt-card">
+            <span class="tag">3D Tilt + Glare</span>
+            <h4>Physics-First Surface</h4>
+            <p class="muted">Tracks pointer coordinates smoothly and exposes <code>--kine-glare-x/y</code> CSS variables.</p>
+          </div>
+          <div class="tilt-card">
+            <span class="tag">Touch Ripple</span>
+            <h4>Tactile Feedback</h4>
+            <p class="muted">Click anywhere on these cards to spawn an eased radial ripple.</p>
+          </div>
+          <div class="tilt-card">
+            <span class="tag">Tree-Shakeable</span>
+            <h4>Modular Exports</h4>
+            <p class="muted">Import only what you need from <code>kine</code>, <code>kine/spa</code>, <code>kine/components</code>, or <code>kine/react</code>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modals, Drawers, Command Palette, Toast Host -->
+    <kine-modal id="demo-modal">
+      <strong slot="header" style="font-size: 18px">Deploy to Production?</strong>
+      <p class="muted" style="margin: 0 0 16px">
+        This modal enters with Kine's <code>snappy</code> analytical spring, blurs the backdrop, traps Escape, and restores focus on close.
+      </p>
+      <div slot="footer" class="btn-row" style="justify-content: flex-end">
+        <button id="modal-cancel" class="btn btn-sm btn-ghost" type="button">Cancel</button>
+        <button id="modal-confirm" class="btn btn-sm btn-primary" type="button">Confirm Deploy</button>
+      </div>
+    </kine-modal>
+
+    <kine-drawer id="demo-drawer" side="right">
+      <strong slot="header" style="font-size: 18px">Workspace Inspector</strong>
+      <p class="muted">
+        Slide-over sheets support <code>left</code>, <code>right</code>, <code>top</code>, and <code>bottom</code> sides with smooth spring velocity.
+      </p>
+      <div class="kpi-card" style="margin-top: 14px">
+        <span class="kpi-label">Active Region</span>
+        <strong>us-east-1 (Healthy)</strong>
+      </div>
+    </kine-drawer>
+
+    <kine-command id="demo-command" placeholder="Jump to section or run action..."></kine-command>
+    <kine-toast-host position="bottom-right"></kine-toast-host>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
