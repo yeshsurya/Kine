@@ -1,0 +1,96 @@
+<svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070911" />
+      <stop offset="50%" stop-color="#0D1224" />
+      <stop offset="100%" stop-color="#070B14" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 120) rotate(35) scale(460 280)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(990 310) rotate(-20) scale(420 260)">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818CF8" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="curve1" x1="60" y1="260" x2="1220" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0" />
+      <stop offset="20%" stop-color="#818CF8" stop-opacity="0.85" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.95" />
+      <stop offset="85%" stop-color="#34D399" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="curve2" x1="60" y1="300" x2="1220" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0" />
+      <stop offset="30%" stop-color="#6366F1" stop-opacity="0.45" />
+      <stop offset="70%" stop-color="#22D3EE" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+    </pattern>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded Canvas -->
+  <rect width="1280" height="420" rx="24" fill="url(#bg)" />
+  <rect width="1280" height="420" rx="24" fill="url(#grid)" />
+  <rect width="1280" height="420" rx="24" fill="url(#glow1)" />
+  <rect width="1280" height="420" rx="24" fill="url(#glow2)" />
+  <rect x="1" y="1" width="1278" height="418" rx="23" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+
+  <!-- Decorative Spring Wave Curves -->
+  <path d="M 40 318 C 165 318, 195 102, 315 102 C 420 102, 445 272, 540 272 C 625 272, 655 156, 745 156 C 835 156, 865 224, 960 224 C 1045 224, 1085 186, 1240 194" stroke="url(#curve2)" stroke-width="2" fill="none" stroke-dasharray="5 6" />
+  <path d="M 40 300 C 170 300, 210 116, 330 116 C 435 116, 465 258, 560 258 C 645 258, 675 168, 765 168 C 850 168, 885 212, 980 212 C 1065 212, 1105 194, 1240 198" stroke="url(#curve1)" stroke-width="3.5" fill="none" filter="url(#softGlow)" />
+
+  <!-- Kinetic Keyframe Nodes -->
+  <circle cx="330" cy="116" r="6" fill="#818CF8" filter="url(#softGlow)" />
+  <circle cx="560" cy="258" r="5" fill="#38BDF8" filter="url(#softGlow)" />
+  <circle cx="765" cy="168" r="5" fill="#22D3EE" filter="url(#softGlow)" />
+  <circle cx="980" cy="212" r="4.5" fill="#34D399" filter="url(#softGlow)" />
+
+  <!-- Center Brand Emblem + Title -->
+  <g transform="translate(640, 178)" text-anchor="middle">
+    <!-- Pill -->
+    <rect x="-188" y="-114" width="376" height="32" rx="16" fill="rgba(99,102,241,0.14)" stroke="rgba(129,140,248,0.35)" stroke-width="1" />
+    <text x="0" y="-93" fill="#C7D2FE" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">
+      PHYSICS ENGINE  &#183;  SPA MOTION  &#183;  WEB COMPONENTS
+    </text>
+
+    <!-- Main Wordmark -->
+    <text x="0" y="6" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="92" font-weight="800" letter-spacing="-3">
+      Kine<tspan fill="url(#accentGrad)">.</tspan>
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="54" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500">
+      Lightweight, zero-dependency web animation framework for modern full-stack SPAs
+    </text>
+
+    <!-- Feature Chips -->
+    <g transform="translate(0, 96)">
+      <rect x="-338" y="0" width="150" height="36" rx="10" fill="rgba(15,23,42,0.78)" stroke="rgba(255,255,255,0.12)" />
+      <text x="-263" y="23" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">kine</text>
+
+      <rect x="-170" y="0" width="160" height="36" rx="10" fill="rgba(15,23,42,0.78)" stroke="rgba(255,255,255,0.12)" />
+      <text x="-90" y="23" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">kine/spa</text>
+
+      <rect x="8" y="0" width="180" height="36" rx="10" fill="rgba(15,23,42,0.78)" stroke="rgba(255,255,255,0.12)" />
+      <text x="98" y="23" fill="#A5B4FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">kine/components</text>
+
+      <rect x="206" y="0" width="132" height="36" rx="10" fill="rgba(15,23,42,0.78)" stroke="rgba(255,255,255,0.12)" />
+      <text x="272" y="23" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">kine/react</text>
+    </g>
+  </g>
+</svg>
