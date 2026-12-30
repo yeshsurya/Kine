@@ -56,6 +56,7 @@
   ],
   "scripts": {
     "build": "tsup",
+    "prepare": "tsup",
     "dev": "vite",
     "dev:lib": "tsup --watch",
     "preview": "vite preview",
